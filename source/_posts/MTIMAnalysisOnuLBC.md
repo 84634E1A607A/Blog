@@ -1,6 +1,6 @@
 ---
 title: uLBC 的自动化中间相遇分析
-updated: 2026-12-30 17:16:23
+updated: 2026-12-30 17:20:50
 date: 2026-12-30 14:27:43
 description: "本文整理了 uLBC 自动化中间相遇分析的研究内容, 围绕依赖锥部分匹配, 差分序列匹配 (DS-MITM) 与积分 MITM 两条技术路线, 结合结构核约简, 前缀分段查表, 多区分器联合匹配与密钥筛选, 给出 7 轮 uLBC-128 约 2 的 23.90 次方时间的完整主密钥恢复方案, 并评估 9 至 12 轮的攻击复杂度."
 tags:
@@ -23,7 +23,7 @@ tags:
 .post-content .ulbc-step { white-space: nowrap; }
 .post-content .ulbc-meet { padding: 2px 0 6px; margin: 10px 0 16px; }
 .post-content .ulbc-meet > p { display: flex; align-items: center; margin: 0; padding-top: var(--meet-pt, 0); font-size: 16px; }
-.post-content .ulbc-toward { flex: 1 1 70px; display: flex; align-items: center; min-width: 60px; margin: 0 12px; }
+.post-content .ulbc-toward { flex: 1 1 70px; display: flex; align-items: center; position: relative; min-width: 60px; margin: 0 12px; }
 .post-content .ulbc-toward-line { flex: 1; height: 2px; background: currentColor; position: relative; }
 .post-content .ulbc-toward-line::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left-color: currentColor; border-right: 0; }
 .post-content .ulbc-bars > p { margin: 0; }
