@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 380" width="610" height="380" role="img">
+<title>uLBC-128 从二至八轮, 部分匹配的最小时间指数依次为 52, 56, 64, 76, 100, 116, 128</title>
+<style>
+  text { font-family: 'Roboto','Noto Sans SC','Microsoft YaHei','PingFang SC','Helvetica Neue', sans-serif; font-size: 21px; fill: #383838; }
+  .muted { fill: #6b6570; }
+  .grid { stroke: #e9d9e0; stroke-width: 1.5; }
+  .grid-strong { stroke: #6b6570; stroke-width: 2.2; stroke-dasharray: 8 6; }
+  .series { stroke: #9d4a70; stroke-width: 4; fill: none; }
+  .dot { fill: #9d4a70; }
+  .point { fill: #9d4a70; font-size: 25px; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #f0f0f0; }
+    .muted { fill: #b5b0ba; }
+    .grid { stroke: #3a3139; }
+    .grid-strong { stroke: #b5b0ba; }
+    .series { stroke: #feb0d1; }
+    .dot { fill: #feb0d1; }
+    .point { fill: #feb0d1; }
+  }
+</style>
+  <text x="8" y="26">时间复杂度指数 log₂ T</text>
+  <text class="muted" x="40" y="321" text-anchor="end">0</text>
+  <text class="muted" x="40" y="258.92" text-anchor="end">32</text>
+  <text class="muted" x="40" y="196.84" text-anchor="end">64</text>
+  <text class="muted" x="40" y="134.76" text-anchor="end">96</text>
+  <line class="grid-strong" x1="51" y1="65.68" x2="592" y2="65.68"/>
+  <text class="muted" x="40" y="72.68" text-anchor="end">128</text>
+  <text class="muted" x="66" y="56.68">穷举</text>
+  <polyline class="series" points="62,213.12 147,205.36 232,189.84 317,166.56 402,120 487,88.96 572,65.68"/>
+  <circle class="dot" cx="62" cy="213.12" r="6"/>
+  <text class="point" x="62" y="197.12" text-anchor="middle">52</text>
+  <text x="62" y="343" text-anchor="middle">2</text>
+  <circle class="dot" cx="147" cy="205.36" r="6"/>
+  <text class="point" x="147" y="189.36" text-anchor="middle">56</text>
+  <text x="147" y="343" text-anchor="middle">3</text>
+  <circle class="dot" cx="232" cy="189.84" r="6"/>
+  <text class="point" x="232" y="173.84" text-anchor="middle">64</text>
+  <text x="232" y="343" text-anchor="middle">4</text>
+  <circle class="dot" cx="317" cy="166.56" r="6"/>
+  <text class="point" x="317" y="150.56" text-anchor="middle">76</text>
+  <text x="317" y="343" text-anchor="middle">5</text>
+  <circle class="dot" cx="402" cy="120" r="6"/>
+  <text class="point" x="402" y="104" text-anchor="middle">100</text>
+  <text x="402" y="343" text-anchor="middle">6</text>
+  <circle class="dot" cx="487" cy="88.96" r="6"/>
+  <text class="point" x="487" y="118.96" text-anchor="middle">116</text>
+  <text x="487" y="343" text-anchor="middle">7</text>
+  <circle class="dot" cx="572" cy="65.68" r="6"/>
+  <text class="point" x="572" y="49.68" text-anchor="middle">128</text>
+  <text x="572" y="343" text-anchor="middle">8</text>
+  <text x="317" y="374" text-anchor="middle">轮数</text>
+</svg>

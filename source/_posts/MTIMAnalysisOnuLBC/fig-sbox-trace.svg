@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 300" width="1140" height="300" role="img">
+<title>两条明文的 14 号单元为 0 和 1. 密钥单元为 0 时, 差分依次为 1, 8, A. 密钥单元为 2 时, 差分依次为 1, 4, 7. 两条路径都经过第一轮的 31 号单元, 最后在第二轮的 17 号单元计算差分.</title>
+<style>
+  text { font-family: 'Roboto','Noto Sans SC','Microsoft YaHei','PingFang SC','Helvetica Neue', sans-serif; text-anchor: middle; dominant-baseline: central; fill: #383838; }
+  .labels text { fill: #9d4a70; font-family: 'Times New Roman','STIX Two Text','Noto Serif', serif; font-style: italic; font-size: 22px; }
+  .labels .zh { font-family: 'Roboto','Noto Sans SC','Microsoft YaHei','PingFang SC','Helvetica Neue', sans-serif; font-style: normal; font-size: 20px; }
+  .run { color: #1f6aa5; }
+  .wire { stroke: currentColor; stroke-width: 1.8; fill: none; }
+  .s { fill: #ffffff; font-size: 24px; font-weight: 600; }
+  .hex { font-family: 'JetBrains Mono','DejaVu Sans Mono','Liberation Mono', monospace; font-size: 26px; }
+  .operand { font-size: 21px; fill: #6b6570; }
+  .xor { font-family: 'Times New Roman', serif; }
+  .key { fill: currentColor; font-size: 28px; }
+  .delta { font-size: 21px; }
+  .answer { font-size: 34px; fill: #0f6b56; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #f0f0f0; }
+    .labels text { fill: #feb0d1; }
+    .run { color: #7cc0f2; }
+    .s { fill: #101418; }
+    .operand { fill: #b5b0ba; }
+    .answer { fill: #5fd6b3; }
+  }
+</style>
+<g class="labels">
+  <text x="36" y="26">P[14]</text>
+  <text x="130" y="26">K[14]</text>
+  <text x="224" y="26">X<tspan dy="4" font-size="15">0</tspan><tspan dy="-4">[14]</tspan></text>
+  <text class="zh" x="328" y="26">第一轮 S 盒</text>
+  <text class="zh" x="469" y="26">置换, 列混合</text>
+  <text x="584" y="26">X<tspan dy="4" font-size="15">1</tspan><tspan dy="-4">[31]</tspan></text>
+  <text class="zh" x="688" y="26">第二轮 S 盒</text>
+  <text class="zh" x="830" y="26">置换, 列混合</text>
+  <text x="946" y="26">X<tspan dy="4" font-size="15">2</tspan><tspan dy="-4">[17]</tspan></text>
+  <text class="zh" x="1114" y="26">差分</text>
+</g>
+<g transform="translate(0 40)">
+  <g class="run" transform="translate(0 64)">
+    <g transform="translate(0 -37)">
+      <line class="wire" x1="54" y1="0" x2="206" y2="0"/>
+      <path fill="currentColor" transform="translate(206 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="242" y1="0" x2="377" y2="0"/>
+      <path fill="currentColor" transform="translate(377 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="413" y1="0" x2="566" y2="0"/>
+      <path fill="currentColor" transform="translate(566 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="602" y1="0" x2="738" y2="0"/>
+      <path fill="currentColor" transform="translate(738 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="774" y1="0" x2="928" y2="0"/>
+      <path fill="currentColor" transform="translate(928 0)" d="M0 0l-9 -5v10z"/>
+      <g transform="translate(130 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(489 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(850 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(310 0)">
+        <rect x="-22" y="-17" width="44" height="34" rx="4" fill="currentColor"/>
+        <text class="s" y="1">S</text>
+      </g>
+      <g transform="translate(670 0)">
+        <rect x="-22" y="-17" width="44" height="34" rx="4" fill="currentColor"/>
+        <text class="s" y="1">S</text>
+      </g>
+      <text class="hex" x="36" y="0">0</text>
+      <text class="hex" x="224" y="0">0</text>
+      <text class="hex" x="395" y="0">8</text>
+      <text class="hex" x="584" y="0">8</text>
+      <text class="hex" x="756" y="0">2</text>
+      <text class="hex" x="946" y="0">C</text>
+    </g>
+    <g transform="translate(0 37)">
+      <line class="wire" x1="54" y1="0" x2="206" y2="0"/>
+      <path fill="currentColor" transform="translate(206 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="242" y1="0" x2="377" y2="0"/>
+      <path fill="currentColor" transform="translate(377 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="413" y1="0" x2="566" y2="0"/>
+      <path fill="currentColor" transform="translate(566 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="602" y1="0" x2="738" y2="0"/>
+      <path fill="currentColor" transform="translate(738 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="774" y1="0" x2="928" y2="0"/>
+      <path fill="currentColor" transform="translate(928 0)" d="M0 0l-9 -5v10z"/>
+      <g transform="translate(130 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(489 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(850 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(310 0)">
+        <rect x="-22" y="-17" width="44" height="34" rx="4" fill="currentColor"/>
+        <text class="s" y="1">S</text>
+      </g>
+      <g transform="translate(670 0)">
+        <rect x="-22" y="-17" width="44" height="34" rx="4" fill="currentColor"/>
+        <text class="s" y="1">S</text>
+      </g>
+      <text class="hex" x="36" y="0">1</text>
+      <text class="hex" x="224" y="0">1</text>
+      <text class="hex" x="395" y="0">0</text>
+      <text class="hex" x="584" y="0">0</text>
+      <text class="hex" x="756" y="0">8</text>
+      <text class="hex" x="946" y="0">6</text>
+    </g>
+    <g transform="translate(130 0)">
+      <path class="wire" d="M0 -25V-15 M0 15V25"/>
+      <text class="hex key" y="0">0</text>
+    </g>
+    <g transform="translate(489 0)">
+      <path class="wire" d="M0 -25V-15 M0 15V25"/>
+      <text class="operand" y="0"><tspan class="hex">8</tspan><tspan class="xor">⊕</tspan><tspan class="hex">8</tspan></text>
+    </g>
+    <g transform="translate(850 0)">
+      <path class="wire" d="M0 -25V-15 M0 15V25"/>
+      <text class="operand" y="0"><tspan class="hex">C</tspan><tspan class="xor">⊕</tspan><tspan class="hex">2</tspan></text>
+    </g>
+    <text class="delta" x="224" y="0">Δ = <tspan class="hex">1</tspan></text>
+    <text class="delta" x="584" y="0">Δ = <tspan class="hex">8</tspan></text>
+    <path class="wire" d="M964 -37H1030V-14 M964 37H1030V14 M1044 0H1092"/>
+    <circle class="wire" cx="1030" r="14"/>
+    <path class="wire" d="M1016 0H1044 M1030 -14V14"/>
+    <path fill="currentColor" d="M1092 0l-10 -5v10z"/>
+    <text class="hex answer" x="1114" y="0">A</text>
+  </g>
+  <g class="run" transform="translate(0 192)">
+    <g transform="translate(0 -37)">
+      <line class="wire" x1="54" y1="0" x2="206" y2="0"/>
+      <path fill="currentColor" transform="translate(206 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="242" y1="0" x2="377" y2="0"/>
+      <path fill="currentColor" transform="translate(377 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="413" y1="0" x2="566" y2="0"/>
+      <path fill="currentColor" transform="translate(566 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="602" y1="0" x2="738" y2="0"/>
+      <path fill="currentColor" transform="translate(738 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="774" y1="0" x2="928" y2="0"/>
+      <path fill="currentColor" transform="translate(928 0)" d="M0 0l-9 -5v10z"/>
+      <g transform="translate(130 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(489 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(850 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(310 0)">
+        <rect x="-22" y="-17" width="44" height="34" rx="4" fill="currentColor"/>
+        <text class="s" y="1">S</text>
+      </g>
+      <g transform="translate(670 0)">
+        <rect x="-22" y="-17" width="44" height="34" rx="4" fill="currentColor"/>
+        <text class="s" y="1">S</text>
+      </g>
+      <text class="hex" x="36" y="0">0</text>
+      <text class="hex" x="224" y="0">2</text>
+      <text class="hex" x="395" y="0">1</text>
+      <text class="hex" x="584" y="0">1</text>
+      <text class="hex" x="756" y="0">0</text>
+      <text class="hex" x="946" y="0">E</text>
+    </g>
+    <g transform="translate(0 37)">
+      <line class="wire" x1="54" y1="0" x2="206" y2="0"/>
+      <path fill="currentColor" transform="translate(206 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="242" y1="0" x2="377" y2="0"/>
+      <path fill="currentColor" transform="translate(377 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="413" y1="0" x2="566" y2="0"/>
+      <path fill="currentColor" transform="translate(566 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="602" y1="0" x2="738" y2="0"/>
+      <path fill="currentColor" transform="translate(738 0)" d="M0 0l-9 -5v10z"/>
+      <line class="wire" x1="774" y1="0" x2="928" y2="0"/>
+      <path fill="currentColor" transform="translate(928 0)" d="M0 0l-9 -5v10z"/>
+      <g transform="translate(130 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(489 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(850 0)">
+        <circle class="wire" r="12"/>
+        <path class="wire" d="M-12 0H12 M0 -12V12"/>
+      </g>
+      <g transform="translate(310 0)">
+        <rect x="-22" y="-17" width="44" height="34" rx="4" fill="currentColor"/>
+        <text class="s" y="1">S</text>
+      </g>
+      <g transform="translate(670 0)">
+        <rect x="-22" y="-17" width="44" height="34" rx="4" fill="currentColor"/>
+        <text class="s" y="1">S</text>
+      </g>
+      <text class="hex" x="36" y="0">1</text>
+      <text class="hex" x="224" y="0">3</text>
+      <text class="hex" x="395" y="0">5</text>
+      <text class="hex" x="584" y="0">5</text>
+      <text class="hex" x="756" y="0">7</text>
+      <text class="hex" x="946" y="0">9</text>
+    </g>
+    <g transform="translate(130 0)">
+      <path class="wire" d="M0 -25V-15 M0 15V25"/>
+      <text class="hex key" y="0">2</text>
+    </g>
+    <g transform="translate(489 0)">
+      <path class="wire" d="M0 -25V-15 M0 15V25"/>
+      <text class="operand" y="0"><tspan class="hex">8</tspan><tspan class="xor">⊕</tspan><tspan class="hex">8</tspan></text>
+    </g>
+    <g transform="translate(850 0)">
+      <path class="wire" d="M0 -25V-15 M0 15V25"/>
+      <text class="operand" y="0"><tspan class="hex">C</tspan><tspan class="xor">⊕</tspan><tspan class="hex">2</tspan></text>
+    </g>
+    <text class="delta" x="224" y="0">Δ = <tspan class="hex">1</tspan></text>
+    <text class="delta" x="584" y="0">Δ = <tspan class="hex">4</tspan></text>
+    <path class="wire" d="M964 -37H1030V-14 M964 37H1030V14 M1044 0H1092"/>
+    <circle class="wire" cx="1030" r="14"/>
+    <path class="wire" d="M1016 0H1044 M1030 -14V14"/>
+    <path fill="currentColor" d="M1092 0l-10 -5v10z"/>
+    <text class="hex answer" x="1114" y="0">7</text>
+  </g>
+</g>
+</svg>

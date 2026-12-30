@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 144" width="430" height="144" role="img">
+<title>依赖位数: 正向 4 个半字节 16 bit, 逆向 14 个半字节 56 bit, 共享第 31 号半字节 4 bit, 并集 17 个半字节 68 bit, 并集外 15 个半字节 60 bit.</title>
+<style>
+  text { font-family: 'Roboto','Noto Sans SC','Microsoft YaHei','PingFang SC','Helvetica Neue',sans-serif; fill: #383838; text-anchor: middle; dominant-baseline: central; }
+  .start { text-anchor: start; }
+  .end { text-anchor: end; }
+  .c-muted { fill: #6b6570; }
+  .c-ink { fill: #383838; }
+  .c-accent { fill: #9d4a70; }
+  .cell { fill: #f7eff3; }
+  .fwd-fill { fill: #1f6aa5; }
+  .bwd-fill { fill: #a45312; }
+  .match-fill { fill: #0f6b56; }
+  .pale-fill { fill: #f1edf0; }
+  .rule { stroke: #e9d9e0; stroke-width: 1; fill: none; }
+  .num { fill: #6b6570; font-size: 17px; }
+  .num.on { fill: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #f0f0f0; }
+    .c-muted { fill: #b5b0ba; }
+    .c-ink { fill: #f0f0f0; }
+    .c-accent { fill: #feb0d1; }
+    .cell { fill: #241f26; }
+    .fwd-fill { fill: #7cc0f2; }
+    .bwd-fill { fill: #f2a766; }
+    .match-fill { fill: #5fd6b3; }
+    .pale-fill { fill: #2a252c; }
+    .rule { stroke: #3a3139; }
+    .num { fill: #b5b0ba; }
+    .num.on { fill: #101418; }
+  }
+</style>
+  <rect class="fwd-fill" x="22" y="11.0" width="10" height="10" rx="2.5"/>
+  <rect class="match-fill" x="34" y="11.0" width="10" height="10" rx="2.5"/>
+  <text class="start c-ink" x="48" y="16" font-size="17">正向 4 个半字节</text>
+  <text class="end c-ink" x="412" y="16" font-size="17">16 bit</text>
+  <rect class="bwd-fill" x="22" y="39.0" width="10" height="10" rx="2.5"/>
+  <rect class="match-fill" x="34" y="39.0" width="10" height="10" rx="2.5"/>
+  <text class="start c-ink" x="48" y="44" font-size="17">逆向 14 个半字节</text>
+  <text class="end c-ink" x="412" y="44" font-size="17">56 bit</text>
+  <rect class="match-fill" x="22" y="67.0" width="10" height="10" rx="2.5"/>
+  <text class="start c-ink" x="48" y="72" font-size="17">共享第 31 号半字节</text>
+  <text class="end c-ink" x="412" y="72" font-size="17">4 bit</text>
+  <line class="rule" x1="22" y1="86" x2="412" y2="86"/>
+  <text class="start c-ink" x="48" y="100" font-size="17">并集 17 个半字节</text>
+  <text class="end c-ink" x="412" y="100" font-size="17">68 bit</text>
+  <rect class="pale-fill" x="22" y="123.0" width="10" height="10" rx="2.5"/>
+  <text class="start c-ink" x="48" y="128" font-size="17">并集外 15 个半字节</text>
+  <text class="end c-ink" x="412" y="128" font-size="17">60 bit</text>
+</svg>
