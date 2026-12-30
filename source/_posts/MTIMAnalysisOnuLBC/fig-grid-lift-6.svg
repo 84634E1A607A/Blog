@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 82" width="190" height="82" role="img">
+<title>六轮输入遍历 6 个单元</title>
+<style>
+  text { font-family: 'Roboto','Noto Sans SC','Microsoft YaHei','PingFang SC','Helvetica Neue', sans-serif; }
+  .cell { fill: #f7eff3; }
+  .num { fill: #6b6570; font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+  .fwd { fill: #1f6aa5; } .fwd-num { fill: #ffffff; font-weight: 500; }
+  .bwd { fill: #a45312; } .bwd-num { fill: #ffffff; font-weight: 500; }
+  .match { fill: #0f6b56; } .match-num { fill: #ffffff; font-weight: 600; }
+  .out { fill: #9d4a70; } .out-num { fill: #ffffff; font-weight: 700; }
+  .stripes-bg { fill: #e3f4ee; } .stripes-fg { fill: #8fcfbb; }
+  .added-num { fill: #0f6b56; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    .cell { fill: #241f26; }
+    .num { fill: #b5b0ba; }
+    .fwd { fill: #7cc0f2; } .fwd-num { fill: #101418; }
+    .bwd { fill: #f2a766; } .bwd-num { fill: #101418; }
+    .match { fill: #5fd6b3; } .match-num { fill: #101418; }
+    .out { fill: #feb0d1; } .out-num { fill: #101418; }
+    .stripes-bg { fill: #1c2f2a; } .stripes-fg { fill: #2f6f5e; }
+    .added-num { fill: #5fd6b3; }
+  }
+</style>
+<defs>
+  <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect class="stripes-bg" width="8" height="8"/>
+    <rect class="stripes-fg" width="3.5" height="8"/>
+  </pattern>
+</defs>
+  <rect class="cell" x="0.0" y="0.0" width="22" height="19" rx="3"/>
+  <text class="num" x="11.0" y="9.5">0</text>
+  <rect class="cell" x="0.0" y="21.0" width="22" height="19" rx="3"/>
+  <text class="num" x="11.0" y="30.5">1</text>
+  <rect class="cell" x="0.0" y="42.0" width="22" height="19" rx="3"/>
+  <text class="num" x="11.0" y="51.5">2</text>
+  <rect class="cell" x="0.0" y="63.0" width="22" height="19" rx="3"/>
+  <text class="num" x="11.0" y="72.5">3</text>
+  <rect class="cell" x="24.0" y="0.0" width="22" height="19" rx="3"/>
+  <text class="num" x="35.0" y="9.5">4</text>
+  <rect class="cell" x="24.0" y="21.0" width="22" height="19" rx="3"/>
+  <text class="num" x="35.0" y="30.5">5</text>
+  <rect class="cell" x="24.0" y="42.0" width="22" height="19" rx="3"/>
+  <text class="num" x="35.0" y="51.5">6</text>
+  <rect class="cell" x="24.0" y="63.0" width="22" height="19" rx="3"/>
+  <text class="num" x="35.0" y="72.5">7</text>
+  <rect class="cell" x="48.0" y="0.0" width="22" height="19" rx="3"/>
+  <text class="num" x="59.0" y="9.5">8</text>
+  <rect class="cell fwd" x="48.0" y="21.0" width="22" height="19" rx="3"/>
+  <text class="num fwd-num" x="59.0" y="30.5">9</text>
+  <rect class="cell" x="48.0" y="42.0" width="22" height="19" rx="3"/>
+  <text class="num" x="59.0" y="51.5">10</text>
+  <rect class="cell" x="48.0" y="63.0" width="22" height="19" rx="3"/>
+  <text class="num" x="59.0" y="72.5">11</text>
+  <rect class="cell fwd" x="72.0" y="0.0" width="22" height="19" rx="3"/>
+  <text class="num fwd-num" x="83.0" y="9.5">12</text>
+  <rect class="cell" x="72.0" y="21.0" width="22" height="19" rx="3"/>
+  <text class="num" x="83.0" y="30.5">13</text>
+  <rect class="cell" x="72.0" y="42.0" width="22" height="19" rx="3"/>
+  <text class="num" x="83.0" y="51.5">14</text>
+  <rect class="cell fwd" x="72.0" y="63.0" width="22" height="19" rx="3"/>
+  <text class="num fwd-num" x="83.0" y="72.5">15</text>
+  <rect class="cell" x="96.0" y="0.0" width="22" height="19" rx="3"/>
+  <text class="num" x="107.0" y="9.5">16</text>
+  <rect class="cell" x="96.0" y="21.0" width="22" height="19" rx="3"/>
+  <text class="num" x="107.0" y="30.5">17</text>
+  <rect class="cell fwd" x="96.0" y="42.0" width="22" height="19" rx="3"/>
+  <text class="num fwd-num" x="107.0" y="51.5">18</text>
+  <rect class="cell" x="96.0" y="63.0" width="22" height="19" rx="3"/>
+  <text class="num" x="107.0" y="72.5">19</text>
+  <rect class="cell" x="120.0" y="0.0" width="22" height="19" rx="3"/>
+  <text class="num" x="131.0" y="9.5">20</text>
+  <rect class="cell" x="120.0" y="21.0" width="22" height="19" rx="3"/>
+  <text class="num" x="131.0" y="30.5">21</text>
+  <rect class="cell" x="120.0" y="42.0" width="22" height="19" rx="3"/>
+  <text class="num" x="131.0" y="51.5">22</text>
+  <rect class="cell" x="120.0" y="63.0" width="22" height="19" rx="3"/>
+  <text class="num" x="131.0" y="72.5">23</text>
+  <rect class="cell" x="144.0" y="0.0" width="22" height="19" rx="3"/>
+  <text class="num" x="155.0" y="9.5">24</text>
+  <rect class="cell fwd" x="144.0" y="21.0" width="22" height="19" rx="3"/>
+  <text class="num fwd-num" x="155.0" y="30.5">25</text>
+  <rect class="cell fwd" x="144.0" y="42.0" width="22" height="19" rx="3"/>
+  <text class="num fwd-num" x="155.0" y="51.5">26</text>
+  <rect class="cell" x="144.0" y="63.0" width="22" height="19" rx="3"/>
+  <text class="num" x="155.0" y="72.5">27</text>
+  <rect class="cell" x="168.0" y="0.0" width="22" height="19" rx="3"/>
+  <text class="num" x="179.0" y="9.5">28</text>
+  <rect class="cell" x="168.0" y="21.0" width="22" height="19" rx="3"/>
+  <text class="num" x="179.0" y="30.5">29</text>
+  <rect class="cell" x="168.0" y="42.0" width="22" height="19" rx="3"/>
+  <text class="num" x="179.0" y="51.5">30</text>
+  <rect class="cell" x="168.0" y="63.0" width="22" height="19" rx="3"/>
+  <text class="num" x="179.0" y="72.5">31</text>
+</svg>

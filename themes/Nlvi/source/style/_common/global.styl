@@ -118,3 +118,19 @@ input
   margin-bottom: 0.75in;
   margin-left: 0.5in;
   margin-right: 0.5in;
+
+.katex-display
+  break-inside: avoid
+  @media screen
+    overflow-x: auto
+    overflow-y: hidden
+    padding: .15em 0 .25em
+    > .katex
+      min-width: max-content
+
+@media print
+  // Printing can start before the post has faded in.
+  .syuanpi
+    animation: none !important
+    opacity: 1 !important
+    transform: none !important
