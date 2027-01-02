@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 296" width="720" height="296" role="img">
+<title>Three conditions to enable a fused-off Pascal unit: PLM access, the fuse latch, and GPCCS health.</title>
+<style>
+  text { font-family: 'Roboto','Noto Sans SC','Microsoft YaHei','PingFang SC','Helvetica Neue', sans-serif; font-size: 13px; fill: #2f2f2f; }
+  .title { font-size: 15px; font-weight: 700; }
+  .small { font-size: 12px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; }
+  .muted { fill: #5f5a64; }
+  .accent { fill: #9d4a70; }
+  .box { fill: #fdfbfc; stroke: #6f6a73; stroke-width: 1.3; }
+  .box-accent { fill: #fdfbfc; stroke: #9d4a70; stroke-width: 1.8; }
+  .num { fill: #9d4a70; }
+  .numtext { fill: #fdfbfc; font-size: 15px; font-weight: 700; }
+  .wall { fill: #9d4a70; }
+  .bar { fill: #9d4a70; }
+  .arrow { stroke: #4f4a53; stroke-width: 1.5; fill: none; }
+  .arrow-accent { stroke: #9d4a70; stroke-width: 1.7; fill: none; }
+  .x { stroke: #9d4a70; stroke-width: 1.8; }
+  .wave { stroke: #9d4a70; stroke-width: 1.8; fill: none; }
+  #ah path { fill: #4f4a53; }
+  #aha path { fill: #9d4a70; }
+  @media screen and (prefers-color-scheme: dark) {
+    text { fill: #f0f0f0; }
+    .muted { fill: #b5b0ba; }
+    .accent { fill: #feb0d1; }
+    .box { fill: #080506; stroke: #a39da8; }
+    .box-accent { fill: #080506; stroke: #feb0d1; }
+    .num { fill: #feb0d1; }
+    .numtext { fill: #080506; }
+    .wall { fill: #feb0d1; }
+    .bar { fill: #feb0d1; }
+    .arrow { stroke: #c9c4cd; }
+    .arrow-accent { stroke: #feb0d1; }
+    .x { stroke: #feb0d1; }
+    .wave { stroke: #feb0d1; }
+    #ah path { fill: #c9c4cd; }
+    #aha path { fill: #feb0d1; }
+  }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+  <marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+</defs>
+
+<!-- Panel 1: Access -->
+<rect class="box" x="12" y="12" width="696" height="84"/>
+<rect class="num" x="26" y="39" width="30" height="30"/>
+<text class="numtext" x="41" y="59" text-anchor="middle">1</text>
+<text class="title" x="74" y="51">Access</text>
+<text class="small muted" x="74" y="69">PLM</text>
+
+<rect class="box" x="220" y="28" width="54" height="24"/>
+<text class="small" x="247" y="44" text-anchor="middle">L0</text>
+<line class="arrow" x1="274" y1="40" x2="420" y2="40"/>
+<line class="x" x1="424" y1="34" x2="436" y2="46"/>
+<line class="x" x1="424" y1="46" x2="436" y2="34"/>
+
+<rect class="wall" x="444" y="28" width="8" height="24"/>
+<text class="small accent" x="448" y="23" text-anchor="middle">PLM</text>
+
+<rect class="box-accent" x="220" y="52" width="54" height="24"/>
+<text class="small accent" x="247" y="68" text-anchor="middle">VDE</text>
+<line class="arrow-accent" x1="274" y1="64" x2="552" y2="64" marker-end="url(#aha)"/>
+
+<rect class="box-accent" x="556" y="26" width="128" height="56"/>
+<text class="title" x="620" y="59" text-anchor="middle">fuse control</text>
+
+<!-- Panel 2: Override -->
+<rect class="box" x="12" y="106" width="696" height="84"/>
+<rect class="num" x="26" y="133" width="30" height="30"/>
+<text class="numtext" x="41" y="153" text-anchor="middle">2</text>
+<text class="title" x="74" y="144">Override</text>
+<text class="small muted" x="74" y="162">fuse latch</text>
+
+<rect class="box" x="210" y="124" width="76" height="48"/>
+<text class="mono" x="248" y="153" text-anchor="middle">Row 0/1</text>
+
+<line class="arrow-accent" x1="290" y1="148" x2="372" y2="148" marker-end="url(#aha)"/>
+<text class="small accent" x="331" y="137" text-anchor="middle">zero-sense</text>
+
+<rect class="bar" x="376" y="118" width="60" height="8"/>
+<rect class="box" x="380" y="130" width="14" height="36"/>
+<rect class="box" x="418" y="130" width="14" height="36"/>
+<text class="small accent" x="406" y="184" text-anchor="middle">latch open</text>
+
+<line class="arrow" x1="436" y1="148" x2="522" y2="148" marker-end="url(#ah)"/>
+<rect class="box-accent" x="528" y="124" width="156" height="48"/>
+<text class="title" x="606" y="153" text-anchor="middle">OPT shadows</text>
+
+<!-- Panel 3: Health -->
+<rect class="box" x="12" y="200" width="696" height="84"/>
+<rect class="num" x="26" y="227" width="30" height="30"/>
+<text class="numtext" x="41" y="247" text-anchor="middle">3</text>
+<text class="title" x="74" y="238">Health</text>
+<text class="small muted" x="74" y="256">GPCCS</text>
+
+<rect class="box" x="210" y="218" width="84" height="48"/>
+<text class="title" x="252" y="248" text-anchor="middle">GPCCS</text>
+
+<line class="arrow" x1="294" y1="232" x2="366" y2="224" marker-end="url(#ah)"/>
+<line class="arrow" x1="294" y1="252" x2="366" y2="262" marker-end="url(#ah)"/>
+
+<rect class="box" x="372" y="210" width="120" height="34"/>
+<polyline class="wave" points="397,234 403,234 403,222 411,222 411,234 419,234"/>
+<text class="small" x="427" y="231">healthy</text>
+<line class="arrow" x1="492" y1="227" x2="540" y2="227" marker-end="url(#ah)"/>
+<rect class="box-accent" x="544" y="210" width="140" height="34"/>
+<text class="title accent" x="614" y="232" text-anchor="middle">running SM</text>
+
+<rect class="box" x="372" y="246" width="120" height="34"/>
+<line class="wave" x1="399" y1="263" x2="421" y2="263"/>
+<text class="small accent" x="429" y="267">halted</text>
+<line class="arrow" x1="492" y1="263" x2="504" y2="263"/>
+<line class="x" x1="508" y1="257" x2="520" y2="269"/>
+<line class="x" x1="508" y1="269" x2="520" y2="257"/>
+</svg>

@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 294" width="720" height="294" role="img">
+<title>Evaluation summary: per-GPC TPC grids show 28→30 SM in two GTX 1080 Ti reports, a GTX 1070 with a halted GPC2, and 9→10 SM on the GTX 1060.</title>
+<style>
+  text { font-family: 'Roboto','Noto Sans SC','Microsoft YaHei','PingFang SC','Helvetica Neue', sans-serif; font-size: 13px; fill: #2f2f2f; }
+  .title { font-size: 15px; font-weight: 700; }
+  .big { font-size: 16px; font-weight: 700; }
+  .small { font-size: 12px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; }
+  .rowlabel { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5px; fill: #5f5a64; }
+  .val { font-weight: 700; }
+  .muted { fill: #5f5a64; }
+  .accent { fill: #9d4a70; }
+  .box { fill: #fdfbfc; stroke: #6f6a73; stroke-width: 1.3; }
+  .cell { fill: #fdfbfc; stroke: #6f6a73; stroke-width: 1.1; }
+  .cell-accent { fill: #9d4a70; stroke: #9d4a70; stroke-width: 1.1; }
+  .cell-halt { fill: none; stroke: #9d4a70; stroke-width: 1.2; }
+  .grid { stroke: #d9cfd5; stroke-width: 1; }
+  .axis { stroke: #6f6a73; stroke-width: 1.4; }
+  .bar-solid { fill: #9d4a70; }
+  .bar-hollow { fill: none; stroke: #9d4a70; stroke-width: 1.6; }
+  .hatchline { stroke: #9d4a70; stroke-width: 2; }
+  .x { stroke: #9d4a70; stroke-width: 1.8; }
+  @media screen and (prefers-color-scheme: dark) {
+    text { fill: #f0f0f0; }
+    .rowlabel { fill: #b5b0ba; }
+    .muted { fill: #b5b0ba; }
+    .accent { fill: #feb0d1; }
+    .box { fill: #080506; stroke: #a39da8; }
+    .cell { fill: #080506; stroke: #a39da8; }
+    .cell-accent { fill: #feb0d1; stroke: #feb0d1; }
+    .cell-halt { stroke: #feb0d1; }
+    .grid { stroke: #2e262c; }
+    .axis { stroke: #a39da8; }
+    .bar-solid { fill: #feb0d1; }
+    .bar-hollow { stroke: #feb0d1; }
+    .hatchline { stroke: #feb0d1; }
+    .x { stroke: #feb0d1; }
+  }
+</style>
+<defs>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line class="hatchline" x1="0" y1="0" x2="0" y2="6"/>
+  </pattern>
+</defs>
+
+<!-- Card 1: GTX 1080 Ti, GP102 = 6 GPC x 5 TPC -->
+<rect class="box" x="12" y="12" width="262" height="84"/>
+<text class="rowlabel" x="34" y="24.5" text-anchor="end">G0</text>
+<rect class="cell-accent" x="40" y="16" width="11" height="11"/>
+<rect class="cell" x="54" y="16" width="11" height="11"/>
+<rect class="cell" x="68" y="16" width="11" height="11"/>
+<rect class="cell" x="82" y="16" width="11" height="11"/>
+<rect class="cell" x="96" y="16" width="11" height="11"/>
+<text class="rowlabel" x="34" y="37.5" text-anchor="end">G1</text>
+<rect class="cell-accent" x="40" y="29" width="11" height="11"/>
+<rect class="cell" x="54" y="29" width="11" height="11"/>
+<rect class="cell" x="68" y="29" width="11" height="11"/>
+<rect class="cell" x="82" y="29" width="11" height="11"/>
+<rect class="cell" x="96" y="29" width="11" height="11"/>
+<text class="rowlabel" x="34" y="50.5" text-anchor="end">G2</text>
+<rect class="cell" x="40" y="42" width="11" height="11"/>
+<rect class="cell" x="54" y="42" width="11" height="11"/>
+<rect class="cell" x="68" y="42" width="11" height="11"/>
+<rect class="cell" x="82" y="42" width="11" height="11"/>
+<rect class="cell" x="96" y="42" width="11" height="11"/>
+<text class="rowlabel" x="34" y="63.5" text-anchor="end">G3</text>
+<rect class="cell" x="40" y="55" width="11" height="11"/>
+<rect class="cell" x="54" y="55" width="11" height="11"/>
+<rect class="cell" x="68" y="55" width="11" height="11"/>
+<rect class="cell" x="82" y="55" width="11" height="11"/>
+<rect class="cell" x="96" y="55" width="11" height="11"/>
+<text class="rowlabel" x="34" y="76.5" text-anchor="end">G4</text>
+<rect class="cell" x="40" y="68" width="11" height="11"/>
+<rect class="cell" x="54" y="68" width="11" height="11"/>
+<rect class="cell" x="68" y="68" width="11" height="11"/>
+<rect class="cell" x="82" y="68" width="11" height="11"/>
+<rect class="cell" x="96" y="68" width="11" height="11"/>
+<text class="rowlabel" x="34" y="89.5" text-anchor="end">G5</text>
+<rect class="cell" x="40" y="81" width="11" height="11"/>
+<rect class="cell" x="54" y="81" width="11" height="11"/>
+<rect class="cell" x="68" y="81" width="11" height="11"/>
+<rect class="cell" x="82" y="81" width="11" height="11"/>
+<rect class="cell" x="96" y="81" width="11" height="11"/>
+<text class="title" x="140" y="36">GTX 1080 Ti</text>
+<text class="big accent" x="140" y="60">28 → 30 SM</text>
+<text class="small muted" x="140" y="82">+3.0–7.1% · online</text>
+
+<!-- Card 2: GTX 1070, GP104 = 4 GPC x 5 TPC; GPC2 re-enumerated but halted -->
+<rect class="box" x="12" y="104" width="262" height="84"/>
+<text class="rowlabel" x="34" y="129.5" text-anchor="end">G0</text>
+<rect class="cell" x="40" y="121" width="11" height="11"/>
+<rect class="cell" x="54" y="121" width="11" height="11"/>
+<rect class="cell" x="68" y="121" width="11" height="11"/>
+<rect class="cell" x="82" y="121" width="11" height="11"/>
+<rect class="cell" x="96" y="121" width="11" height="11"/>
+<text class="rowlabel" x="34" y="142.5" text-anchor="end">G1</text>
+<rect class="cell" x="40" y="134" width="11" height="11"/>
+<rect class="cell" x="54" y="134" width="11" height="11"/>
+<rect class="cell" x="68" y="134" width="11" height="11"/>
+<rect class="cell" x="82" y="134" width="11" height="11"/>
+<rect class="cell" x="96" y="134" width="11" height="11"/>
+<text class="rowlabel" x="34" y="155.5" text-anchor="end">G2</text>
+<rect class="cell-halt" x="40" y="147" width="11" height="11"/>
+<rect class="cell-halt" x="54" y="147" width="11" height="11"/>
+<rect class="cell-halt" x="68" y="147" width="11" height="11"/>
+<rect class="cell-halt" x="82" y="147" width="11" height="11"/>
+<rect class="cell-halt" x="96" y="147" width="11" height="11"/>
+<text class="rowlabel" x="34" y="168.5" text-anchor="end">G3</text>
+<rect class="cell" x="40" y="160" width="11" height="11"/>
+<rect class="cell" x="54" y="160" width="11" height="11"/>
+<rect class="cell" x="68" y="160" width="11" height="11"/>
+<rect class="cell" x="82" y="160" width="11" height="11"/>
+<rect class="cell" x="96" y="160" width="11" height="11"/>
+<text class="title" x="140" y="128">GTX 1070</text>
+<text class="big" x="140" y="152">4 GPC · 20 TPC</text>
+<text class="small accent" x="140" y="174">GPC2 halted</text>
+
+<!-- Card 3: GTX 1060, GP106 = 2 GPC x 5 TPC -->
+<rect class="box" x="12" y="196" width="262" height="84"/>
+<text class="rowlabel" x="34" y="234.5" text-anchor="end">G0</text>
+<rect class="cell-accent" x="40" y="226" width="11" height="11"/>
+<rect class="cell" x="54" y="226" width="11" height="11"/>
+<rect class="cell" x="68" y="226" width="11" height="11"/>
+<rect class="cell" x="82" y="226" width="11" height="11"/>
+<rect class="cell" x="96" y="226" width="11" height="11"/>
+<text class="rowlabel" x="34" y="247.5" text-anchor="end">G1</text>
+<rect class="cell" x="40" y="239" width="11" height="11"/>
+<rect class="cell" x="54" y="239" width="11" height="11"/>
+<rect class="cell" x="68" y="239" width="11" height="11"/>
+<rect class="cell" x="82" y="239" width="11" height="11"/>
+<rect class="cell" x="96" y="239" width="11" height="11"/>
+<text class="title" x="140" y="220">GTX 1060</text>
+<text class="big accent" x="140" y="244">9 → 10 SM</text>
+<text class="small muted" x="140" y="266">+9.5–11.5%</text>
+
+<!-- Bar chart -->
+<rect class="box" x="286" y="12" width="422" height="268"/>
+<text class="title" x="302" y="34">Compute gain vs stock (%)</text>
+
+<line class="grid" x1="444" y1="46" x2="444" y2="254"/>
+<line class="grid" x1="516" y1="46" x2="516" y2="254"/>
+<line class="grid" x1="588" y1="46" x2="588" y2="254"/>
+<line class="grid" x1="660" y1="46" x2="660" y2="254"/>
+<line class="axis" x1="444" y1="254" x2="680" y2="254"/>
+
+<text x="430" y="65" text-anchor="end">1060 · Linux FP32</text>
+<rect class="bar-solid" x="444" y="54" width="171" height="14"/>
+<text class="mono val" x="621" y="65">+9.5%</text>
+
+<text x="430" y="90" text-anchor="end">1060 · Win FP32</text>
+<rect class="bar-solid" x="444" y="79" width="185" height="14"/>
+<text class="mono val" x="635" y="90">+10.3%</text>
+
+<text x="430" y="115" text-anchor="end">1060 · Win INT</text>
+<rect class="bar-solid" x="444" y="104" width="180" height="14"/>
+<text class="mono val" x="630" y="115">+10.0%</text>
+
+<text x="430" y="140" text-anchor="end">1060 · Win FP64</text>
+<rect class="bar-solid" x="444" y="129" width="207" height="14"/>
+<text class="mono val" x="657" y="140">+11.5%</text>
+
+<text x="430" y="165" text-anchor="end">1080 Ti · Time Spy</text>
+<rect x="444" y="154" width="54" height="14" fill="url(#hatch)"/>
+<text class="mono val" x="504" y="165">+3.0%</text>
+
+<text x="430" y="190" text-anchor="end">1080 Ti · Win FP32</text>
+<rect x="444" y="179" width="128" height="14" fill="url(#hatch)"/>
+<text class="mono val" x="578" y="190">+7.1%</text>
+
+<text x="430" y="215" text-anchor="end">1080 Ti · Linux FP32</text>
+<rect x="444" y="204" width="107" height="14" fill="url(#hatch)"/>
+<text class="mono val" x="557" y="215">+5.96%</text>
+
+<text x="430" y="240" text-anchor="end">memcpy control</text>
+<rect class="bar-hollow" x="444" y="229" width="4" height="14"/>
+<text class="mono val" x="454" y="240">+0.08%</text>
+
+<text class="small muted" x="444" y="270" text-anchor="middle">0</text>
+<text class="small muted" x="516" y="270" text-anchor="middle">4</text>
+<text class="small muted" x="588" y="270" text-anchor="middle">8</text>
+<text class="small muted" x="660" y="270" text-anchor="middle">12</text>
+</svg>

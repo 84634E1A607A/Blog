@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" width="720" height="456" role="img">
+<title>Pascal security model: PLM access wall, volatile fuse shadows, and boot trust chain.</title>
+<style>
+  text { font-family: 'Roboto','Noto Sans SC','Microsoft YaHei','PingFang SC','Helvetica Neue', sans-serif; font-size: 13px; fill: #2f2f2f; }
+  .hdr { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+  .title { font-size: 14px; font-weight: 700; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; }
+  .small { font-size: 12px; }
+  .muted { fill: #5f5a64; }
+  .accent { fill: #9d4a70; }
+  .box { fill: #fdfbfc; stroke: #6f6a73; stroke-width: 1.3; }
+  .box-accent { fill: #fdfbfc; stroke: #9d4a70; stroke-width: 1.8; }
+  .box-dash { fill: none; stroke: #8c868f; stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .cell { fill: #fdfbfc; stroke: #6f6a73; stroke-width: 1.1; }
+  .cell-accent { fill: #9d4a70; stroke: #9d4a70; stroke-width: 1.1; }
+  .cell-accent-o { fill: none; stroke: #9d4a70; stroke-width: 1.4; }
+  .cell-dash { fill: none; stroke: #8c868f; stroke-width: 1.1; stroke-dasharray: 3 2; }
+  .wall { fill: #9d4a70; }
+  .divider { stroke: #9d4a70; stroke-width: 1.8; }
+  .arrow { stroke: #4f4a53; stroke-width: 1.5; fill: none; }
+  .arrow-accent { stroke: #9d4a70; stroke-width: 1.7; fill: none; }
+  .x { stroke: #9d4a70; stroke-width: 1.8; }
+  #ah path { fill: #4f4a53; }
+  #aha path { fill: #9d4a70; }
+  @media screen and (prefers-color-scheme: dark) {
+    text { fill: #f0f0f0; }
+    .muted { fill: #b5b0ba; }
+    .accent { fill: #feb0d1; }
+    .box { fill: #080506; stroke: #a39da8; }
+    .box-accent { fill: #080506; stroke: #feb0d1; }
+    .box-dash { stroke: #8c868f; }
+    .cell { fill: #080506; stroke: #a39da8; }
+    .cell-accent { fill: #feb0d1; stroke: #feb0d1; }
+    .cell-accent-o { stroke: #feb0d1; }
+    .cell-dash { stroke: #8c868f; }
+    .wall { fill: #feb0d1; }
+    .divider { stroke: #feb0d1; }
+    .arrow { stroke: #c9c4cd; }
+    .arrow-accent { stroke: #feb0d1; }
+    .x { stroke: #feb0d1; }
+    #ah path { fill: #c9c4cd; }
+    #aha path { fill: #feb0d1; }
+  }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+  <marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+</defs>
+
+<!-- Panel 1: privilege -->
+<rect class="box" x="12" y="12" width="696" height="150"/>
+<text class="hdr muted" x="26" y="30">PRIVILEGE</text>
+
+<rect class="box-accent" x="30" y="36" width="150" height="28"/>
+<text class="accent" x="105" y="55" text-anchor="middle" font-weight="700">L3 HS · VDE</text>
+<rect class="box" x="30" y="74" width="150" height="28"/>
+<text x="105" y="93" text-anchor="middle">L2 LS</text>
+<rect class="box" x="30" y="112" width="150" height="28"/>
+<text x="105" y="131" text-anchor="middle">L0 Host</text>
+
+<line class="arrow-accent" x1="182" y1="50" x2="497" y2="50" marker-end="url(#aha)"/>
+<text class="small accent" x="430" y="41">bypass</text>
+
+<line class="arrow" x1="182" y1="88" x2="280" y2="88"/>
+<line class="x" x1="286" y1="82" x2="298" y2="94"/>
+<line class="x" x1="286" y1="94" x2="298" y2="82"/>
+
+<line class="arrow" x1="182" y1="126" x2="280" y2="126"/>
+<line class="x" x1="286" y1="120" x2="298" y2="132"/>
+<line class="x" x1="286" y1="132" x2="298" y2="120"/>
+
+<rect class="wall" x="304" y="68" width="8" height="78"/>
+<text class="small muted" x="308" y="158" text-anchor="middle">PLM</text>
+
+<rect class="box-accent" x="500" y="30" width="180" height="116"/>
+<text class="title accent" x="590" y="66" text-anchor="middle">fuse control</text>
+<text class="small muted" x="590" y="86" text-anchor="middle">protected</text>
+<rect class="cell" x="549" y="98" width="22" height="22"/>
+<rect class="cell" x="579" y="98" width="22" height="22"/>
+<rect class="cell" x="609" y="98" width="22" height="22"/>
+
+<!-- Panel 2: fuse model -->
+<rect class="box" x="12" y="174" width="696" height="136"/>
+<text class="hdr muted" x="26" y="190">FUSE MODEL</text>
+
+<text class="title" x="26" y="208">OTP</text>
+<text class="small accent" x="62" y="208">Row 0/1</text>
+<rect class="box" x="26" y="216" width="150" height="62"/>
+<rect class="cell-accent" x="37" y="227" width="18" height="18"/>
+<rect class="cell" x="59" y="227" width="18" height="18"/>
+<rect class="cell" x="81" y="227" width="18" height="18"/>
+<rect class="cell" x="103" y="227" width="18" height="18"/>
+<rect class="cell" x="125" y="227" width="18" height="18"/>
+<rect class="cell" x="147" y="227" width="18" height="18"/>
+<rect class="cell" x="37" y="249" width="18" height="18"/>
+<rect class="cell" x="59" y="249" width="18" height="18"/>
+<rect class="cell" x="81" y="249" width="18" height="18"/>
+<rect class="cell" x="103" y="249" width="18" height="18"/>
+<rect class="cell" x="125" y="249" width="18" height="18"/>
+<rect class="cell" x="147" y="249" width="18" height="18"/>
+<text class="small muted" x="26" y="296">permanent</text>
+
+<line class="arrow" x1="184" y1="247" x2="262" y2="247" marker-end="url(#ah)"/>
+<text class="small muted" x="223" y="237" text-anchor="middle">sense</text>
+
+<text class="title" x="272" y="208">OPT shadows</text>
+<rect class="box-dash" x="272" y="216" width="150" height="62"/>
+<rect class="cell-accent-o" x="283" y="227" width="18" height="18"/>
+<rect class="cell-dash" x="305" y="227" width="18" height="18"/>
+<rect class="cell-dash" x="327" y="227" width="18" height="18"/>
+<rect class="cell-dash" x="349" y="227" width="18" height="18"/>
+<rect class="cell-dash" x="371" y="227" width="18" height="18"/>
+<rect class="cell-dash" x="393" y="227" width="18" height="18"/>
+<rect class="cell-dash" x="283" y="249" width="18" height="18"/>
+<rect class="cell-dash" x="305" y="249" width="18" height="18"/>
+<rect class="cell-dash" x="327" y="249" width="18" height="18"/>
+<rect class="cell-dash" x="349" y="249" width="18" height="18"/>
+<rect class="cell-dash" x="371" y="249" width="18" height="18"/>
+<rect class="cell-dash" x="393" y="249" width="18" height="18"/>
+<text class="small muted" x="272" y="296">volatile</text>
+
+<line class="arrow" x1="430" y1="247" x2="508" y2="247" marker-end="url(#ah)"/>
+<text class="small muted" x="469" y="237" text-anchor="middle">boot</text>
+
+<text class="title" x="514" y="208">firmware view</text>
+<rect class="box" x="514" y="216" width="176" height="62"/>
+<rect class="cell" x="522" y="226" width="76" height="18"/>
+<rect class="cell-dash" x="606" y="226" width="76" height="18"/>
+<rect class="cell" x="522" y="250" width="76" height="18"/>
+<rect class="cell" x="606" y="250" width="76" height="18"/>
+<text class="small muted" x="514" y="296">enumeration</text>
+
+<!-- Panel 3: trust chain -->
+<rect class="box" x="12" y="322" width="696" height="122"/>
+<text class="hdr muted" x="26" y="342">TRUST CHAIN</text>
+
+<rect class="box" x="36" y="360" width="126" height="46"/>
+<text class="title" x="99" y="388" text-anchor="middle">VBIOS</text>
+<text class="small muted" x="99" y="424" text-anchor="middle">trailer</text>
+
+<line class="arrow" x1="162" y1="383" x2="183" y2="383" marker-end="url(#ah)"/>
+
+<rect class="box" x="186" y="360" width="126" height="46"/>
+<text class="title" x="249" y="388" text-anchor="middle">DEVINIT</text>
+<text class="small muted" x="249" y="424" text-anchor="middle">signed</text>
+
+<line class="arrow" x1="312" y1="383" x2="340" y2="383" marker-end="url(#ah)"/>
+<line class="divider" x1="346" y1="352" x2="346" y2="416"/>
+<text class="small muted" x="346" y="434" text-anchor="middle">RM open</text>
+<line class="arrow" x1="352" y1="383" x2="380" y2="383" marker-end="url(#ah)"/>
+
+<rect class="box" x="384" y="360" width="126" height="46"/>
+<text class="title" x="447" y="388" text-anchor="middle">SEC2 / ACR</text>
+<text class="small muted" x="447" y="424" text-anchor="middle">loads</text>
+
+<line class="arrow" x1="510" y1="383" x2="531" y2="383" marker-end="url(#ah)"/>
+
+<rect class="box-accent" x="534" y="360" width="150" height="46"/>
+<text class="title accent" x="609" y="388" text-anchor="middle">Falcon BROM</text>
+<text class="small muted" x="609" y="424" text-anchor="middle">verifies</text>
+</svg>

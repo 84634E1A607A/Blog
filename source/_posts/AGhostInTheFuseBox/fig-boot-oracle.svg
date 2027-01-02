@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 338" width="720" height="338" role="img">
+<title>Boot chain and oracle loop: DEVINIT injection through the volatile vbios= key and trailer rebuild.</title>
+<style>
+  text { font-family: 'Roboto','Noto Sans SC','Microsoft YaHei','PingFang SC','Helvetica Neue', sans-serif; font-size: 13px; fill: #2f2f2f; }
+  .hdr { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+  .title { font-size: 14px; font-weight: 700; }
+  .small { font-size: 12px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; }
+  .muted { fill: #5f5a64; }
+  .accent { fill: #9d4a70; }
+  .box { fill: #fdfbfc; stroke: #6f6a73; stroke-width: 1.3; }
+  .box-accent { fill: #fdfbfc; stroke: #9d4a70; stroke-width: 1.8; }
+  .box-dash { fill: none; stroke: #8c868f; stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .num { fill: #9d4a70; }
+  .numtext { fill: #fdfbfc; font-size: 12px; font-weight: 700; }
+  .seg { fill: #fdfbfc; stroke: #6f6a73; stroke-width: 1.3; }
+  .seg-accent { fill: #9d4a70; stroke: #9d4a70; stroke-width: 1.3; }
+  .segtext { fill: #2f2f2f; font-size: 12px; }
+  .segtext-accent { fill: #fdfbfc; font-size: 12px; }
+  .arrow { stroke: #4f4a53; stroke-width: 1.5; fill: none; }
+  #ah path { fill: #4f4a53; }
+  @media screen and (prefers-color-scheme: dark) {
+    text { fill: #f0f0f0; }
+    .muted { fill: #b5b0ba; }
+    .accent { fill: #feb0d1; }
+    .box { fill: #080506; stroke: #a39da8; }
+    .box-accent { fill: #080506; stroke: #feb0d1; }
+    .box-dash { stroke: #8c868f; }
+    .num { fill: #feb0d1; }
+    .numtext { fill: #080506; }
+    .seg { fill: #080506; stroke: #a39da8; }
+    .seg-accent { fill: #feb0d1; stroke: #feb0d1; }
+    .segtext { fill: #f0f0f0; }
+    .segtext-accent { fill: #080506; }
+    .arrow { stroke: #c9c4cd; }
+    #ah path { fill: #c9c4cd; }
+  }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+</defs>
+
+<!-- Boot chain -->
+<rect class="box" x="12" y="12" width="696" height="108"/>
+<rect class="box" x="50" y="28" width="140" height="40"/>
+<text class="title" x="120" y="53" text-anchor="middle">VBIOS</text>
+<line class="arrow" x1="190" y1="48" x2="288" y2="48" marker-end="url(#ah)"/>
+
+<rect class="box-accent" x="290" y="28" width="140" height="40"/>
+<text class="title accent" x="360" y="53" text-anchor="middle">DEVINIT</text>
+<line class="arrow" x1="430" y1="48" x2="528" y2="48" marker-end="url(#ah)"/>
+
+<rect class="box" x="530" y="28" width="140" height="40"/>
+<text class="title" x="600" y="53" text-anchor="middle">RM init</text>
+
+<rect class="box-dash" x="290" y="80" width="140" height="28"/>
+<text class="mono" x="360" y="99" text-anchor="middle">vbios=</text>
+<line class="arrow" x1="360" y1="80" x2="360" y2="73" marker-end="url(#ah)"/>
+<text class="small muted" x="442" y="98">volatile</text>
+
+<!-- Payload -->
+<rect class="box" x="12" y="130" width="696" height="82"/>
+<text class="hdr muted" x="26" y="148">DEVINIT PAYLOAD</text>
+<rect class="seg-accent" x="36" y="162" width="150" height="26"/>
+<text class="segtext-accent" x="111" y="180" text-anchor="middle">early</text>
+<rect class="seg" x="186" y="162" width="350" height="26"/>
+<text class="segtext" x="361" y="180" text-anchor="middle">stock</text>
+<rect class="seg-accent" x="536" y="162" width="148" height="26"/>
+<text class="segtext-accent" x="610" y="180" text-anchor="middle">late</text>
+<text class="small muted" x="111" y="204" text-anchor="middle">zero-sense</text>
+<text class="small muted" x="610" y="204" text-anchor="middle">Quadro</text>
+
+<!-- Oracle loop -->
+<rect class="box" x="12" y="222" width="696" height="104"/>
+<text class="hdr muted" x="26" y="242">ORACLE LOOP</text>
+
+<rect class="box" x="28" y="252" width="154" height="64"/>
+<rect class="num" x="36" y="260" width="22" height="22"/>
+<text class="numtext" x="47" y="276" text-anchor="middle">1</text>
+<text class="title" x="66" y="278">patch</text>
+<text class="small muted" x="40" y="302">keep trailer</text>
+
+<line class="arrow" x1="182" y1="284" x2="196" y2="284" marker-end="url(#ah)"/>
+
+<rect class="box" x="198" y="252" width="154" height="64"/>
+<rect class="num" x="206" y="260" width="22" height="22"/>
+<text class="numtext" x="217" y="276" text-anchor="middle">2</text>
+<text class="title" x="236" y="278">reject</text>
+<text class="mono accent" x="210" y="302">H0 / H1 → PMU</text>
+
+<line class="arrow" x1="352" y1="284" x2="366" y2="284" marker-end="url(#ah)"/>
+
+<rect class="box" x="368" y="252" width="154" height="64"/>
+<rect class="num" x="376" y="260" width="22" height="22"/>
+<text class="numtext" x="387" y="276" text-anchor="middle">3</text>
+<text class="title" x="406" y="278">rebuild</text>
+<text class="small muted" x="380" y="302">trailer + checksum</text>
+
+<line class="arrow" x1="522" y1="284" x2="536" y2="284" marker-end="url(#ah)"/>
+
+<rect class="box-accent" x="538" y="252" width="154" height="64"/>
+<rect class="num" x="546" y="260" width="22" height="22"/>
+<text class="numtext" x="557" y="276" text-anchor="middle">4</text>
+<text class="title accent" x="576" y="278">run</text>
+<text class="small muted" x="550" y="302">final image</text>
+</svg>
