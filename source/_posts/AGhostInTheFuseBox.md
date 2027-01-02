@@ -1,6 +1,6 @@
 ---
 title: "A Ghost in the Fuse Box: Volatile Core Unlocking on Pascal GPUs via Row 0/1 Zero-Sense"
-updated: 2027-01-02 17:25:40
+updated: 2027-01-02 17:28:22
 date: 2027-01-02 13:40:11
 description: "A volatile, fuse-preserving path to enable fused-off SM, TPC, GPC and NVENC units on Pascal GPUs, combining VBIOS DEVINIT payloads on the VDE Falcon with a Row 0/1 zero-sense sequence that clears the fuse latch derived from SW_OVERRIDE_FUSE, with results on GTX 1060 3GB, GTX 1070, GTX 1080 Ti and Quadro P4000 cards."
 tags:
@@ -195,6 +195,8 @@ We publish this work in full on the blog, without a pre-publication embargo. As 
 ## Summary
 
 Row 0/1 zero-sense turns the Pascal fuse gate from a hard wall into a sensing state. With the override switch cleared, powering down the fuse macro and issuing a Row 0/1 sense makes Row 0/1 read as zero, clearing the fuse latch derived from `SW_OVERRIDE_FUSE` and the eight derived shadows. Raising the override switch then makes OPT shadows writable without touching other fuse rows; the payload restores the eight shadows from a snapshot after the target write. The privilege gate is opened by the signed DEVINIT path on the VDE Falcon, injected through the volatile `vbios=` key with the oracle/final H0/H1 capture. The recipe produced the first complete GP106 unlock (9→10 SM, verified under Linux and Windows), enabled 20 SMs on retail GTX 1070 and Quadro P4000 reports (the P4000 adding its second NVENC), re-enumerated 20 TPCs on our local GP104 whose GPC2 proved defective, and was confirmed on GP102 by two reports (28→30 SM). All changes are volatile; diagnostics and evidence are in `nv-uefi-unlocker`, and next steps are pre-unlock health prediction, sub-TPC defect decoding, the GP102 ROP/L2 slice and the scanned GP100 and GV100 families.
+
+https://doi.org/10.5281/zenodo.25894032
 
 ## References
 
