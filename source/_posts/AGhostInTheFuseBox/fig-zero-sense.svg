@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+<title>Fuse, fuse latch and override switch relationships, Row 0/1 zero-sense timing, and the resulting single-cell fuse dump difference.</title>
+<style>
+  text { font-family: 'Roboto','Noto Sans SC','Microsoft YaHei','PingFang SC','Helvetica Neue', sans-serif; font-size: 13px; fill: #2f2f2f; }
+  .hdr { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+  .lab { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; }
+  .mono-sm { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; }
+  .gate { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; font-weight: 700; }
+  .small { font-size: 12px; }
+  .wave-label { font-size: 11px; }
+  .note { font-size: 10px; }
+  .callout { font-size: 10px; font-weight: 700; letter-spacing: 0.03em; }
+  .muted { fill: #5f5a64; }
+  .accent { fill: #9d4a70; }
+  .hl { fill: #f6e7ef; }
+  .box { fill: #fdfbfc; stroke: #6f6a73; stroke-width: 1.3; }
+  .box-accent { fill: #fdfbfc; stroke: #9d4a70; stroke-width: 1.8; }
+  .gate-box { fill: #fdfbfc; stroke: #4f4a53; stroke-width: 1.5; }
+  .cell { fill: #fdfbfc; stroke: #6f6a73; stroke-width: 1.1; }
+  .cell-accent { fill: #9d4a70; stroke: #9d4a70; stroke-width: 1.1; }
+  .cell-accent-o { fill: none; stroke: #9d4a70; stroke-width: 1.4; }
+  .wave-accent { stroke: #9d4a70; stroke-width: 2; fill: none; }
+  .wave { stroke: #4f4a53; stroke-width: 1.8; fill: none; }
+  .phase { stroke: #8c868f; stroke-width: 1; stroke-dasharray: 2 4; }
+  .arrow { stroke: #4f4a53; stroke-width: 1.5; fill: none; }
+  #ah path { fill: #4f4a53; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #f0f0f0; }
+    .muted { fill: #b5b0ba; }
+    .accent { fill: #feb0d1; }
+    .hl { fill: #2a1b23; }
+    .box { fill: #080506; stroke: #a39da8; }
+    .box-accent { fill: #080506; stroke: #feb0d1; }
+    .gate-box { fill: #080506; stroke: #c9c4cd; }
+    .cell { fill: #080506; stroke: #a39da8; }
+    .cell-accent { fill: #feb0d1; stroke: #feb0d1; }
+    .cell-accent-o { stroke: #feb0d1; }
+    .wave-accent { stroke: #feb0d1; }
+    .wave { stroke: #c9c4cd; }
+    .phase { stroke: #8c868f; }
+    .arrow { stroke: #c9c4cd; }
+    #ah path { fill: #c9c4cd; }
+  }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z"/>
+  </marker>
+</defs>
+
+<!-- Timing panel -->
+<rect class="box" x="12" y="10" width="696" height="120"/>
+<rect class="hl" x="484" y="16" width="132" height="96"/>
+
+<text class="mono" x="24" y="43">EN_SW_OVERRIDE</text>
+<text class="small" x="24" y="73">fuse macro</text>
+<text class="mono" x="24" y="103">Row 0/1</text>
+
+<line class="phase" x1="252" y1="20" x2="252" y2="110"/>
+<line class="phase" x1="328" y1="20" x2="328" y2="110"/>
+<line class="phase" x1="404" y1="20" x2="404" y2="110"/>
+<line class="phase" x1="484" y1="20" x2="484" y2="110"/>
+<line class="phase" x1="616" y1="20" x2="616" y2="110"/>
+
+<polyline class="wave-accent" points="176,32 214,32 214,48 444,48 444,32 696,32"/>
+<text class="small accent" x="290" y="42" text-anchor="middle">0</text>
+
+<polyline class="wave" points="176,62 290,62 290,78 404,78 404,62 696,62"/>
+<text class="small accent" x="366" y="72" text-anchor="middle">off</text>
+
+<polyline class="wave" points="176,92 366,92 366,108 656,108 656,92 696,92"/>
+<text class="wave-label accent" x="444" y="102" text-anchor="middle">reads 0</text>
+
+<text class="callout accent" x="550" y="82" text-anchor="middle">CONDITION MET</text>
+<text class="callout accent" x="550" y="95" text-anchor="middle">SHADOW WRITEABLE</text>
+
+<text class="small muted" x="214" y="125" text-anchor="middle">clear</text>
+<text class="small muted" x="290" y="125" text-anchor="middle">off</text>
+<text class="small muted" x="366" y="125" text-anchor="middle">sense</text>
+<text class="small muted" x="444" y="125" text-anchor="middle">raise</text>
+<text class="small muted" x="550" y="125" text-anchor="middle">write</text>
+<text class="small muted" x="656" y="125" text-anchor="middle">restore</text>
+
+<!-- Relationship panel -->
+<rect class="box" x="12" y="142" width="580" height="176"/>
+<text class="hdr muted" x="24" y="160">RELATIONSHIPS</text>
+
+<rect class="box" x="24" y="166" width="152" height="56"/>
+<text class="lab" x="32" y="182">ROW 0</text>
+<text class="mono-sm" x="32" y="198">SW_OVERRIDE_FUSE=1</text>
+<text class="note muted" x="32" y="214">1 = burnt</text>
+
+<rect class="box" x="24" y="234" width="152" height="56"/>
+<text class="lab" x="32" y="250">ROW 1</text>
+<text class="note muted" x="32" y="266">redundant copy</text>
+<text class="note muted" x="32" y="282">sensed with Row 0</text>
+
+<line class="arrow" x1="176" y1="194" x2="232" y2="194" marker-end="url(#ah)"/>
+<line class="arrow" x1="176" y1="262" x2="204" y2="262"/>
+<line class="arrow" x1="204" y1="262" x2="204" y2="194"/>
+<text class="note muted" x="204" y="187" text-anchor="middle">sense</text>
+
+<rect class="box" x="232" y="166" width="152" height="56"/>
+<text class="lab" x="240" y="181">FUSE LATCH</text>
+<text class="small accent" x="240" y="197">closed = blocks writes</text>
+<text class="note muted" x="240" y="213">open = clears that block</text>
+
+<line class="arrow" x1="384" y1="194" x2="404" y2="194" marker-end="url(#ah)"/>
+
+<rect class="gate-box" x="404" y="180" width="32" height="28"/>
+<text class="gate" x="420" y="200" text-anchor="middle">&amp;</text>
+
+<line class="arrow" x1="436" y1="194" x2="456" y2="194" marker-end="url(#ah)"/>
+
+<rect class="box-accent" x="456" y="166" width="124" height="56"/>
+<text class="lab" x="464" y="182">OPT SHADOW</text>
+<text class="note muted" x="464" y="198">1 = disabled</text>
+<text class="note muted" x="464" y="214">0 = enabled</text>
+
+<rect class="box" x="232" y="234" width="152" height="56"/>
+<text class="mono" x="240" y="250">EN_SW_OVERRIDE</text>
+<text class="note muted" x="240" y="266">1 = raised (on)</text>
+<text class="note muted" x="240" y="282">0 = lowered (off)</text>
+
+<line class="arrow" x1="384" y1="262" x2="420" y2="262"/>
+<line class="arrow" x1="420" y1="262" x2="420" y2="208" marker-end="url(#ah)"/>
+
+<line class="arrow" x1="518" y1="222" x2="518" y2="266" marker-end="url(#ah)"/>
+<line class="arrow" x1="433" y1="244" x2="517" y2="244" marker-end="url(#ah)"/>
+<text class="note muted" x="476" y="238" text-anchor="middle">DEVINIT</text>
+
+<rect class="box" x="456" y="266" width="124" height="44"/>
+<text class="lab" x="518" y="285" text-anchor="middle">GPC</text>
+<text class="note muted" x="518" y="300" text-anchor="middle">visible</text>
+
+<text class="note muted" x="24" y="306">write accepted only if latch open AND switch raised</text>
+
+<!-- Fuse dump diff -->
+<rect class="box" x="604" y="142" width="104" height="176"/>
+<text class="hdr muted" x="616" y="160">FUSE DUMP</text>
+
+<text class="small muted" x="634" y="190" text-anchor="middle">before</text>
+<rect class="cell" x="626" y="197" width="16" height="16"/>
+<rect class="cell" x="626" y="216" width="16" height="16"/>
+<rect class="cell-accent-o" x="626" y="235" width="16" height="16"/>
+<rect class="cell" x="626" y="254" width="16" height="16"/>
+<rect class="cell" x="626" y="273" width="16" height="16"/>
+
+<line class="arrow" x1="646" y1="243" x2="666" y2="243" marker-end="url(#ah)"/>
+
+<text class="small muted" x="678" y="190" text-anchor="middle">after</text>
+<rect class="cell" x="670" y="197" width="16" height="16"/>
+<rect class="cell" x="670" y="216" width="16" height="16"/>
+<rect class="cell-accent" x="670" y="235" width="16" height="16"/>
+<rect class="cell" x="670" y="254" width="16" height="16"/>
+<rect class="cell" x="670" y="273" width="16" height="16"/>
+<text class="small accent" x="678" y="304" text-anchor="middle">override</text>
+</svg>
