@@ -19,7 +19,7 @@
   .segtext-accent { fill: #fdfbfc; font-size: 12px; }
   .arrow { stroke: #4f4a53; stroke-width: 1.5; fill: none; }
   #ah path { fill: #4f4a53; }
-  @media (prefers-color-scheme: dark) {
+  @media screen and (prefers-color-scheme: dark) {
     text { fill: #f0f0f0; }
     .muted { fill: #b5b0ba; }
     .accent { fill: #feb0d1; }

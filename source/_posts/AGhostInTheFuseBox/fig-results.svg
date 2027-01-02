@@ -20,7 +20,7 @@
   .bar-hollow { fill: none; stroke: #9d4a70; stroke-width: 1.6; }
   .hatchline { stroke: #9d4a70; stroke-width: 2; }
   .x { stroke: #9d4a70; stroke-width: 1.8; }
-  @media (prefers-color-scheme: dark) {
+  @media screen and (prefers-color-scheme: dark) {
     text { fill: #f0f0f0; }
     .rowlabel { fill: #b5b0ba; }
     .muted { fill: #b5b0ba; }

@@ -1,6 +1,6 @@
 ---
 title: "A Ghost in the Fuse Box: Volatile Core Unlocking on Pascal GPUs via Row 0/1 Zero-Sense"
-updated: 2027-01-02 17:18:34
+updated: 2027-01-02 17:25:40
 date: 2027-01-02 13:40:11
 description: "A volatile, fuse-preserving path to enable fused-off SM, TPC, GPC and NVENC units on Pascal GPUs, combining VBIOS DEVINIT payloads on the VDE Falcon with a Row 0/1 zero-sense sequence that clears the fuse latch derived from SW_OVERRIDE_FUSE, with results on GTX 1060 3GB, GTX 1070, GTX 1080 Ti and Quadro P4000 cards."
 tags:
@@ -14,6 +14,14 @@ tags:
 
 <style>
 .post-content table { display: block; overflow-x: auto; }
+@media print {
+  .post-content img { color-scheme: light; }
+  .post .post-content table { display: table; width: 100%; overflow: visible; font-size: 11px; }
+  .post .post-content table thead { display: table-header-group; }
+  .post .post-content table tr { break-inside: avoid; }
+  .post .post-content table th, .post .post-content table td { min-width: 0; padding: 4px 6px; word-break: normal; overflow-wrap: break-word; }
+  .post .post-content table code { font-size: 10px; overflow-wrap: break-word; }
+}
 </style>
 
 ## Background
